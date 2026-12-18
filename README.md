@@ -11,19 +11,63 @@ Program manajemen data barang sederhana berbasis C++ (Dev C++), dibuat untuk **M
 - Penanganan data kosong dan kode tidak ditemukan
 - Validasi: kode kembar ditolak, stok tidak boleh negatif, harga harus lebih dari 0
 
-## Struktur Repository
+## Stepwise Refinement
 
-```
-Mini-Project-Kelompok-6-ALPRO/
-├── src/
-│   └── inventori.cpp
-├── docs/
-│   ├── Penjelasan_Kode_Inventori.docx
-│   ├── flowchart.png
-│   └── test-case.md
-├── .gitignore
-└── README.md
-```
+### Level 0: Masalah Utama
+Membuat program inventori barang dengan menu (tambah, tampil, urut, cari).
+
+### Level 1: Langkah Utama
+1. Siapkan data (array kode, nama, stok, harga, jumlah)
+2. Ulangi tampilkan menu dan baca pilihan sampai pilihan = 0
+3. Jalankan proses sesuai pilihan menu
+4. Tampilkan pesan keluar
+
+### Level 2: Rincian Proses per Menu
+**Menu 1 - Tambah Data**
+1. Jika jumlah >= 50, tolak (data penuh)
+2. Input kode, jika sudah ada (linearSearch), tolak
+3. Input nama, stok, harga
+4. Jika stok < 0 atau harga <= 0, tolak
+5. Simpan data ke array, jumlah bertambah 1
+
+**Menu 2 - Tampilkan Data**
+1. Jika jumlah = 0, tampilkan "Data barang masih kosong."
+2. Jika tidak, tampilkan semua data dari indeks 0 sampai jumlah-1
+
+**Menu 3 - Urutkan Kode / Menu 4 - Urutkan Harga**
+1. Jika jumlah = 0, tampilkan pesan data kosong
+2. Jika tidak, urutkan dengan Bubble Sort (sortKode / sortHarga)
+3. Tampilkan hasil urutan
+
+**Menu 5 - Cari Barang**
+1. Jika jumlah = 0, tampilkan pesan data kosong
+2. Urutkan data berdasarkan kode (syarat Binary Search)
+3. Input kode yang dicari
+4. Cari dengan Binary Search
+5. Jika ketemu, tampilkan data; jika tidak, tampilkan "Kode barang tidak ditemukan."
+
+### Level 3: Rincian Fungsi
+**tukar(a, b)**
+1. Simpan kode[a] ke variabel sementara
+2. Isi kode[a] dengan kode[b], lalu kode[b] dengan variabel sementara
+3. Ulangi langkah yang sama untuk nama, stok, dan harga
+
+**sortKode / sortHarga (Bubble Sort)**
+1. Ulangi i dari 0 sampai jumlah-2
+2. Ulangi j dari 0 sampai jumlah-2-i
+3. Jika data[j] > data[j+1], panggil tukar(j, j+1)
+
+**linearSearch(target)**
+1. Periksa kode dari indeks 0 sampai jumlah-1
+2. Jika kode[i] = target, kembalikan i
+3. Jika tidak ada yang cocok, kembalikan -1
+
+**binarySearch(target)**
+1. Set low = 0, high = jumlah-1
+2. Selama low <= high, hitung mid = (low+high)/2
+3. Jika kode[mid] = target, kembalikan mid
+4. Jika kode[mid] < target, low = mid+1; jika tidak, high = mid-1
+5. Jika tidak ketemu, kembalikan -1
 
 ## Cara Menjalankan
 
