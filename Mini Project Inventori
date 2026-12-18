@@ -1,0 +1,235 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// nampilin semua data barang
+void tampilData(string kode[], string nama[], int stok[], float harga[], int jumlah) {
+
+    if (jumlah == 0) {
+        cout << endl << "Data barang masih kosong." << endl;
+        return;
+    }
+
+    cout << endl;
+		cout << "========================================" << endl;
+    cout << "            DATA INVENTORI" << endl;
+    cout << "========================================" << endl;
+
+    for (int i = 0; i < jumlah; i++) {
+        cout << "Data ke-" << i + 1 << endl;
+        cout << "Kode  : " << kode[i] << endl;
+        cout << "Nama  : " << nama[i] << endl;
+        cout << "Stok  : " << stok[i] << endl;
+        cout << "Harga : " << harga[i] << endl;
+        cout << "----------------------------------------" << endl;
+    }
+}
+
+// tukar dua data, semua array ikut ditukar
+void tukar(string kode[], string nama[], int stok[], float harga[], int a, int b) {
+    string tkode = kode[a];
+    kode[a] = kode[b];
+    kode[b] = tkode;
+
+    string tnama = nama[a];
+    nama[a] = nama[b];
+    nama[b] = tnama;
+
+    int tstok = stok[a];
+    stok[a] = stok[b];
+    stok[b] = tstok;
+
+    float tharga = harga[a];
+    harga[a] = harga[b];
+    harga[b] = tharga;
+}
+
+// bubble sort pakai kode
+void sortKode(string kode[], string nama[], int stok[], float harga[], int jumlah) {
+    for (int i = 0; i < jumlah - 1; i++) {
+        for (int j = 0; j < jumlah - 1 - i; j++) {
+            if (kode[j] > kode[j + 1]) {
+                tukar(kode, nama, stok, harga, j, j + 1);
+            }
+        }
+    }
+}
+
+// bubble sort pakai harga
+void sortHarga(string kode[], string nama[], int stok[], float harga[], int jumlah) {
+    for (int i = 0; i < jumlah - 1; i++) {
+        for (int j = 0; j < jumlah - 1 - i; j++) {
+            if (harga[j] > harga[j + 1]) {
+                tukar(kode, nama, stok, harga, j, j + 1);
+            }
+        }
+    }
+}
+
+// linear search kode, buat ngecek kode kembar
+int linearSearch(string kode[], int jumlah, string target) {
+    for (int i = 0; i < jumlah; i++) {
+        if (kode[i] == target) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+// binary search pakai kode
+int binarySearch(string kode[], int jumlah, string target) {
+
+    int low = 0;
+    int high = jumlah - 1;
+
+    while (low <= high) {
+        int mid = (low + high) / 2;
+        if (kode[mid] == target) {
+            return mid;
+        }
+        else if (kode[mid] < target) {
+            low = mid + 1;
+        }
+        else {
+            high = mid - 1;
+        }
+    }
+
+    return -1;
+}
+
+int main() {
+
+    string kode[50];
+    string nama[50];
+    int stok[50];
+    float harga[50];
+    int jumlah = 0;
+    int pilihan;
+
+    do {
+
+        cout << endl;
+				cout << "========================================" << endl;
+        cout << "        MINI PROJECT INVENTORI" << endl;
+        cout << "========================================" << endl;
+        cout << "1. Tambah Data Barang" << endl;
+        cout << "2. Tampilkan Data Barang" << endl;
+        cout << "3. Urutkan Berdasarkan Kode" << endl;
+        cout << "4. Urutkan Berdasarkan Harga" << endl;
+        cout << "5. Cari Barang Berdasarkan Kode" << endl;
+        cout << "0. Keluar" << endl;
+        cout << "========================================" << endl;
+        cout << "Pilih menu : ";
+        cin >> pilihan;
+
+        switch (pilihan) {
+            // menu 1 - tambah data
+            case 1: {
+                if (jumlah >= 50) {
+                    cout << endl << "Data barang sudah penuh." << endl;
+                    break;
+                }
+
+                string kodebaru;
+                cout << endl << "Masukkan Kode  : ";
+                cin >> kodebaru;
+
+                if (linearSearch(kode, jumlah, kodebaru) != -1) {
+                    cout << endl << "Kode sudah ada. Data ditolak." << endl;
+                    break;
+                }
+
+                string namabaru;
+                cout << "Masukkan Nama  : ";
+                cin.ignore();
+                getline(cin, namabaru);
+
+                int stokbaru;
+                cout << "Masukkan Stok  : ";
+                cin >> stokbaru;
+
+                float hargabaru;
+                cout << "Masukkan Harga : ";
+                cin >> hargabaru;
+
+                if (stokbaru < 0 || hargabaru <= 0) {
+                    cout << endl << "Stok/harga tidak valid. Data ditolak." << endl;
+                    break;
+                }
+
+                kode[jumlah] = kodebaru;
+                nama[jumlah] = namabaru;
+                stok[jumlah] = stokbaru;
+                harga[jumlah] = hargabaru;
+                jumlah++;
+                cout << endl << "Data barang berhasil ditambahkan." << endl;
+                break;
+            }
+            // menu 2 - tampilkan data
+            case 2: {
+                tampilData(kode, nama, stok, harga, jumlah);
+                break;
+            }
+            // menu 3 - urutkan pakai kode
+            case 3: {
+                if (jumlah == 0) {
+                    cout << endl << "Data barang masih kosong." << endl;
+                } else {
+                    sortKode(kode, nama, stok, harga, jumlah);
+                    cout << endl << "Data berhasil diurutkan berdasarkan kode." << endl;
+                    tampilData(kode, nama, stok, harga, jumlah);
+                }
+                break;
+            }
+            // menu 4 - urutkan pakai harga
+            case 4: {
+                if (jumlah == 0) {
+                    cout << endl << "Data barang masih kosong." << endl;
+                } else {
+                    sortHarga(kode, nama, stok, harga, jumlah);
+                    cout << endl << "Data berhasil diurutkan berdasarkan harga." << endl;
+                    tampilData(kode, nama, stok, harga, jumlah);
+                }
+                break;
+            }
+            // menu 5 - cari pakai kode
+            case 5: {
+                if (jumlah == 0) {
+                    cout << endl << "Data barang masih kosong." << endl;
+                    break;
+                }
+
+                // binary search butuh data yang sudah urut
+                sortKode(kode, nama, stok, harga, jumlah);
+
+                string carikode;
+                cout << endl << "Masukkan kode yang dicari : ";
+                cin >> carikode;
+
+                int posisi = binarySearch(kode, jumlah, carikode);
+
+                if (posisi != -1) {
+                    cout << endl << "DATA DITEMUKAN" << endl;
+                    cout << "Kode  : " << kode[posisi] << endl;
+                    cout << "Nama  : " << nama[posisi] << endl;
+                    cout << "Stok  : " << stok[posisi] << endl;
+                    cout << "Harga : " << harga[posisi] << endl;
+                } else {
+                    cout << endl << "Kode barang tidak ditemukan." << endl;
+                }
+                break;
+            }
+            case 0: {
+                cout << endl << "Program selesai." << endl;
+                break;
+            }
+            default: {
+                cout << endl << "Pilihan menu tidak valid." << endl;
+                break;
+            }
+        }
+    } while (pilihan != 0);
+
+    return 0;
+}
