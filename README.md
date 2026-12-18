@@ -1,7 +1,5 @@
 # Mini Project Inventori - Kelompok 6 ALPRO
 
-Program manajemen data barang sederhana berbasis C++ (Dev C++), dibuat untuk **Modul 13: Mini Project Integrasi Searching dan Sorting** pada praktikum Algoritma Pemrograman.
-
 ## Fitur
 
 - Tambah data barang (kode, nama, stok, harga)
