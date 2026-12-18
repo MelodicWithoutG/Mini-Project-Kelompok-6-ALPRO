@@ -105,9 +105,8 @@ Data disimpan dalam empat array paralel (`kode[]`, `nama[]`, `stok[]`, `harga[]`
 
 | No | Nama | NIM | Tugas |
 |---|---|---|---|
-| 1 | [Nama] | [NIM] | [contoh: Sorting] |
-| 2 | [Nama] | [NIM] | [contoh: Searching] |
-| 3 | [Nama] | [NIM] | [contoh: Dokumentasi] |
+| 1 | [Syahrul Gymnastiar Usman] | [13020260198] | [Membuat fungsi-fungsi (tampil data, tukar data, sorting, searching) ] |
+| 2 | [Ridwan Budi Firdaus] | [-] | [Fungsi main(): deklarasi array, menu utama ] |
 
 ## Catatan
 
