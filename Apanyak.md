@@ -69,18 +69,153 @@ Membuat program inventori barang dengan menu (tambah, tampil, urut, cari).
 4. Jika kode[mid] < target, low = mid+1; jika tidak, high = mid-1
 5. Jika tidak ketemu, kembalikan -1
 
-## Cara Menjalankan
+## Pseudocode
 
-**Dev C++**
-1. Buka `src/inventori.cpp`
-2. Tekan `F11` (Compile & Run)
+### Program Utama
+```
+ALGORITMA Inventori
+  DEKLARASI
+    kode[50], nama[50] : string
+    stok[50]           : integer
+    harga[50]          : real
+    jumlah, pilihan    : integer
 
-**Terminal (g++)**
-```bash
-g++ src/inventori.cpp -o inventori
-./inventori        # Windows: inventori.exe
+  DESKRIPSI
+    jumlah <- 0
+    REPEAT
+      TAMPILKAN menu (1-5, 0)
+      BACA pilihan
+
+      CASE pilihan OF
+        1 : tambahData()
+        2 : tampilData()
+        3 : urutKode()
+        4 : urutHarga()
+        5 : cariBarang()
+        0 : TAMPILKAN "Program selesai."
+        OTHERWISE : TAMPILKAN "Pilihan menu tidak valid."
+      END CASE
+    UNTIL pilihan = 0
 ```
 
+### Menu 1: Tambah Data
+```
+PROSEDUR tambahData
+  IF jumlah >= 50 THEN
+    TAMPILKAN "Data barang sudah penuh."
+    RETURN
+  END IF
+
+  BACA kodebaru
+  IF linearSearch(kodebaru) != -1 THEN
+    TAMPILKAN "Kode sudah ada. Data ditolak."
+    RETURN
+  END IF
+
+  BACA namabaru, stokbaru, hargabaru
+  IF stokbaru < 0 OR hargabaru <= 0 THEN
+    TAMPILKAN "Stok/harga tidak valid. Data ditolak."
+    RETURN
+  END IF
+
+  kode[jumlah]  <- kodebaru
+  nama[jumlah]  <- namabaru
+  stok[jumlah]  <- stokbaru
+  harga[jumlah] <- hargabaru
+  jumlah <- jumlah + 1
+  TAMPILKAN "Data barang berhasil ditambahkan."
+```
+
+### Menu 2: Tampil Data
+```
+PROSEDUR tampilData
+  IF jumlah = 0 THEN
+    TAMPILKAN "Data barang masih kosong."
+    RETURN
+  END IF
+
+  FOR i <- 0 TO jumlah-1
+    TAMPILKAN "Data ke-", i+1
+    TAMPILKAN kode[i], nama[i], stok[i], harga[i]
+  END FOR
+```
+
+### Menu 3 dan 4: Urutkan Data
+```
+PROSEDUR urutKode / urutHarga
+  IF jumlah = 0 THEN
+    TAMPILKAN "Data barang masih kosong."
+  ELSE
+    sortKode() / sortHarga()
+    TAMPILKAN "Data berhasil diurutkan."
+    tampilData()
+  END IF
+```
+
+### Menu 5: Cari Barang
+```
+PROSEDUR cariBarang
+  IF jumlah = 0 THEN
+    TAMPILKAN "Data barang masih kosong."
+    RETURN
+  END IF
+
+  sortKode()                    // syarat binary search
+  BACA carikode
+  posisi <- binarySearch(carikode)
+
+  IF posisi != -1 THEN
+    TAMPILKAN "DATA DITEMUKAN"
+    TAMPILKAN kode[posisi], nama[posisi], stok[posisi], harga[posisi]
+  ELSE
+    TAMPILKAN "Kode barang tidak ditemukan."
+  END IF
+```
+
+### Fungsi Pendukung
+```
+PROSEDUR tukar(a, b)
+  temp <- kode[a]  ; kode[a]  <- kode[b]  ; kode[b]  <- temp
+  temp <- nama[a]  ; nama[a]  <- nama[b]  ; nama[b]  <- temp
+  temp <- stok[a]  ; stok[a]  <- stok[b]  ; stok[b]  <- temp
+  temp <- harga[a] ; harga[a] <- harga[b] ; harga[b] <- temp
+```
+```
+PROSEDUR sortKode / sortHarga   // Bubble Sort
+  FOR i <- 0 TO jumlah-2
+    FOR j <- 0 TO jumlah-2-i
+      IF kode[j] > kode[j+1] THEN        // sortHarga: harga[j] > harga[j+1]
+        tukar(j, j+1)
+      END IF
+    END FOR
+  END FOR
+```
+```
+FUNGSI linearSearch(target) -> integer
+  FOR i <- 0 TO jumlah-1
+    IF kode[i] = target THEN
+      RETURN i
+    END IF
+  END FOR
+  RETURN -1
+```
+```
+FUNGSI binarySearch(target) -> integer
+  low  <- 0
+  high <- jumlah-1
+
+  WHILE low <= high
+    mid <- (low + high) DIV 2
+    IF kode[mid] = target THEN
+      RETURN mid
+    ELSE IF kode[mid] < target THEN
+      low <- mid + 1
+    ELSE
+      high <- mid - 1
+    END IF
+  END WHILE
+  RETURN -1
+```
 ## Menu Program
 
 ```
@@ -149,7 +284,7 @@ Data disimpan dalam empat array paralel (`kode[]`, `nama[]`, `stok[]`, `harga[]`
 
 | No | Nama | NIM | Tugas |
 |---|---|---|---|
-| 1 | [Syahrul Gymnastiar Usman] | [13020260198] | [Membuat fungsi-fungsi (tampil data, tukar data, sorting, searching) ] |
+| 1 | [Syahrul Gymnastiar Usman] | [13020260198] | [Membuat fungsi-fungsi (tampil data, tukar data, sorting, searching), dan switch-case (tambah data, validasi input, pemanggilan fungsi) ] |
 | 2 | [Ridwan Budi Firdaus] | [-] | [Fungsi main(): deklarasi array, menu utama ] |
 
 ## Catatan
