@@ -283,7 +283,7 @@ Data disimpan dalam empat array paralel (`kode[]`, `nama[]`, `stok[]`, `harga[]`
 | No | Nama | NIM | Tugas |
 |---|---|---|---|
 | 1 | Syahrul Gymnastiar Usman | 13020260198 | Membuat fungsi-fungsi (tampil data, tukar data, sorting, searching), dan yang membuat laporan mini project  |
-| 2 | Ridwan Budi Firdaus | [13020260191] | Fungsi main(): deklarasi array, menu utama, dan switch-case (tambah data, validasi input, pemanggilan fungsi) |
+| 2 | Ridwan Budi Firdaus | 13020260191 | Fungsi main(): deklarasi array, menu utama, dan switch-case (tambah data, validasi input, pemanggilan fungsi) |
 
 ## Catatan
 
